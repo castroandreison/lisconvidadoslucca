@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aniversário do Lucca</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4fa;color:#29243b;font:15px system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:24px}h1{margin:0;font-size:32px}h2{font-size:21px}p{color:#615b72} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}.card,section{background:white;border:1px solid #e3dfeb;border-radius:14px;padding:16px}.card strong{display:block;font-size:30px;margin-top:6px}.green{color:#13744b}.amber{color:#a05b00}button,input,select{font:inherit;border:1px solid #ccc5db;border-radius:8px;padding:9px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#6043b4;color:white;border:0;font-weight:600}button.danger{color:#a51d36} .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0} .toolbar input{flex:1;min-width:160px} .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:9px;border-bottom:1px solid #eeeaf3}th{background:#f3f0fa;font-size:13px}td select{padding:6px;font-size:14px}.confirmed{background:#e5f6ec;color:#12683e}.pending{background:#fff1d6;color:#845000}.no{background:#fce7eb;color:#a51d36}.muted{font-size:13px;color:#696276}form{display:flex;gap:10px;flex-wrap:wrap;align-items:end}label{display:grid;gap:5px;font-size:13px}label:first-child{flex:1;min-width:150px}input[type=number]{width:85px} .bar{height:12px;border-radius:10px;background:#eeeaf3;overflow:hidden}.bar div{height:100%;background:#249561}section{margin-bottom:16px}.sync{font-size:13px;color:#696276;margin-left:8px} @media(max-width:600px){main{padding:12px}h1{font-size:25px}section{padding:10px}}
+*{box-sizing:border-box}body{margin:0;background:#f5f4fa;color:#29243b;font:15px system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:24px}h1{margin:0;font-size:32px}h2{font-size:21px}p{color:#615b72} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}.card,section{background:white;border:1px solid #e3dfeb;border-radius:14px;padding:16px}.card strong{display:block;font-size:30px;margin-top:6px}.green{color:#13744b}.amber{color:#a05b00}button,input,select{font:inherit;border:1px solid #ccc5db;border-radius:8px;padding:9px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#6043b4;color:white;border:0;font-weight:600}button.edit{background:#f3f0fa;color:#6043b4;border-color:#d9d0f0}button.danger{color:#a51d36} .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0} .toolbar input{flex:1;min-width:160px} .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:9px;border-bottom:1px solid #eeeaf3}th{background:#f3f0fa;font-size:13px}td select{padding:6px;font-size:14px}.confirmed{background:#e5f6ec;color:#12683e}.pending{background:#fff1d6;color:#845000}.no{background:#fce7eb;color:#a51d36}.muted{font-size:13px;color:#696276}form{display:flex;gap:10px;flex-wrap:wrap;align-items:end}label{display:grid;gap:5px;font-size:13px}label:first-child{flex:1;min-width:150px}input[type=number]{width:85px} .bar{height:12px;border-radius:10px;background:#eeeaf3;overflow:hidden}.bar div{height:100%;background:#249561}section{margin-bottom:16px}.sync{font-size:13px;color:#696276;margin-left:8px} @media(max-width:600px){main{padding:12px}h1{font-size:25px}section{padding:10px}}
 </style><main><h1>🎉 Aniversário do Lucca</h1><p>Controle de convidados e confirmações<span id="sync" class="sync">Carregando…</span></p>
 <div class="cards" id="cards"></div><section><b>Progresso das confirmações</b><p id="progressText" class="muted"></p><div class="bar"><div id="bar"></div></div></section>
-<section><h2>Acrescentar convidado</h2><form id="add"><label>Nome<input id="name" required placeholder="Nome do convidado"></label><label>Tipo<select id="type"><option>Adulto</option><option>Criança</option></select></label><label>Idade (opcional)<input id="age" type="number" min="0" max="120"></label><label>Pagamento<select id="pay"><option value="1">Integral</option><option value="0.5">Meio valor</option><option value="0">Não paga</option></select></label><button class="primary">+ Acrescentar</button></form></section>
+<section><h2 id="formTitle">Acrescentar convidado</h2><form id="add"><label>Nome<input id="name" required placeholder="Nome do convidado"></label><label>Tipo<select id="type"><option>Adulto</option><option>Criança</option></select></label><label>Idade (opcional)<input id="age" type="number" min="0" max="120"></label><label>Pagamento<select id="pay"><option value="1">Integral</option><option value="0.5">Meio valor</option><option value="0">Não paga</option></select></label><button class="primary" id="submitBtn">+ Acrescentar</button><button type="button" id="cancelEdit" hidden>Cancelar</button></form></section>
 <section><h2>Lista de convidados</h2><div class="toolbar"><input id="search" placeholder="Buscar nome…"><select id="filter"><option value="">Todos os status</option><option>Confirmado</option><option>Pendente</option><option>Não confirmado</option></select><button id="export">Exportar CSV</button></div>
 <div class="scroll"><table><thead><tr><th>Nº</th><th>Nome</th><th>Tipo</th><th>Idade</th><th>Status</th><th>Pagamento</th><th>Ação</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <p class="muted">As alterações são salvas numa planilha compartilhada e ficam visíveis para todos os editores em até ~10 segundos. Use "Exportar CSV" para guardar uma cópia.</p></main>
@@ -13,6 +13,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbwxlQimgW-itT1FiNPnTdbE
 const PIN = 'Lucca2026'; // deve ser igual ao PIN do Code.gs
 
 let guests = [];
+let editingId = null;
 let pending = 0;
 let chain = Promise.resolve();
 
@@ -54,12 +55,36 @@ function render(){
   $('cards').innerHTML=stats.map(([t,v,c])=>`<div class="card">${t}<strong class="${c}">${v}</strong></div>`).join('');
   $('progressText').textContent=`${yes.length} de ${guests.length} convidados confirmados`;$('bar').style.width=(guests.length?yes.length/guests.length*100:0)+'%';
   let q=$('search').value.toLowerCase(),f=$('filter').value;
-  $('rows').innerHTML=guests.filter(g=>g.name.toLowerCase().includes(q)&&(!f||g.status===f)).map((g,i)=>`<tr><td>${i+1}</td><td>${esc(g.name)}</td><td>${esc(g.type)}</td><td>${g.age!==''?esc(g.age)+' anos':'—'}</td><td><select aria-label="Status de ${esc(g.name)}" class="${g.status==='Confirmado'?'confirmed':g.status==='Pendente'?'pending':'no'}" onchange="change(${g.id},'status',this.value)">${['Confirmado','Pendente','Não confirmado'].map(s=>`<option ${s===g.status?'selected':''}>${s}</option>`).join('')}</select></td><td><select aria-label="Pagamento" onchange="change(${g.id},'pay',Number(this.value))">${[[1,'Integral'],[0.5,'Meio valor'],[0,'Não paga']].map(([v,t])=>`<option value="${v}" ${g.pay==v?'selected':''}>${t}</option>`).join('')}</select></td><td><button class="danger" onclick="removeGuest(${g.id})">Excluir</button></td></tr>`).join('');
+  $('rows').innerHTML=guests.filter(g=>g.name.toLowerCase().includes(q)&&(!f||g.status===f)).map((g,i)=>`<tr><td>${i+1}</td><td>${esc(g.name)}</td><td>${esc(g.type)}</td><td>${g.age!==''?esc(g.age)+' anos':'—'}</td><td><select aria-label="Status de ${esc(g.name)}" class="${g.status==='Confirmado'?'confirmed':g.status==='Pendente'?'pending':'no'}" onchange="change(${g.id},'status',this.value)">${['Confirmado','Pendente','Não confirmado'].map(s=>`<option ${s===g.status?'selected':''}>${s}</option>`).join('')}</select></td><td><select aria-label="Pagamento" onchange="change(${g.id},'pay',Number(this.value))">${[[1,'Integral'],[0.5,'Meio valor'],[0,'Não paga']].map(([v,t])=>`<option value="${v}" ${g.pay==v?'selected':''}>${t}</option>`).join('')}</select></td><td><button class="edit" onclick="editGuest(${g.id})">Editar</button> <button class="danger" onclick="removeGuest(${g.id})">Excluir</button></td></tr>`).join('');
 }
 
 function change(id,k,v){const g=guests.find(g=>g.id===id);if(g){g[k]=v;render();enqueue(()=>api('POST',{action:'upsert',guest:g}))}}
-function removeGuest(id){if(confirm('Excluir este convidado?')){guests=guests.filter(g=>g.id!==id);render();enqueue(()=>api('POST',{action:'delete',id}))}}
-$('add').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();if(!name)return;const g={id:Date.now()+Math.floor(Math.random()*1000),name,type:$('type').value,age:$('age').value,status:'Pendente',pay:Number($('pay').value)};guests.push(g);$('add').reset();$('search').value='';$('filter').value='';render();enqueue(()=>api('POST',{action:'upsert',guest:g}))};
+function removeGuest(id){if(confirm('Excluir este convidado?')){guests=guests.filter(g=>g.id!==id);if(editingId===id)resetForm();render();enqueue(()=>api('POST',{action:'delete',id}))}}
+function resetForm(){editingId=null;$('add').reset();$('formTitle').textContent='Acrescentar convidado';$('submitBtn').textContent='+ Acrescentar';$('cancelEdit').hidden=true}
+function editGuest(id){
+  const g=guests.find(g=>g.id===id);if(!g)return;
+  editingId=id;
+  $('name').value=g.name;$('type').value=g.type;$('age').value=g.age;$('pay').value=String(g.pay);
+  $('formTitle').textContent='Editar convidado: '+g.name;
+  $('submitBtn').textContent='✓ Salvar alterações';
+  $('cancelEdit').hidden=false;
+  $('name').focus();$('add').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('cancelEdit').onclick=resetForm;
+$('add').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('name').value.trim();if(!name)return;
+  const dados={name,type:$('type').value,age:$('age').value,pay:Number($('pay').value)};
+  if(editingId!==null){
+    const g=guests.find(g=>g.id===editingId);
+    if(g){Object.assign(g,dados);render();enqueue(()=>api('POST',{action:'upsert',guest:g}))}
+    else{status('Este convidado não está mais na lista.',true)}
+    resetForm();
+  }else{
+    const g={id:Date.now()+Math.floor(Math.random()*1000),...dados,status:'Pendente'};
+    guests.push(g);$('search').value='';$('filter').value='';render();enqueue(()=>api('POST',{action:'upsert',guest:g}));resetForm();
+  }
+};
 $('search').oninput=render;$('filter').onchange=render;
 $('export').onclick=()=>{const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';let csv='\uFEFF'+[['Nome','Tipo','Idade','Status','Pagamento'],...guests.map(g=>[g.name,g.type,g.age,g.status,g.pay==1?'Integral':g.pay==0.5?'Meio valor':'Não paga'])].map(r=>r.map(quote).join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='convidados-lucca.csv';a.click();URL.revokeObjectURL(a.href)};
 
